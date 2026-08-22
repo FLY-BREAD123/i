@@ -1,0 +1,30 @@
+# ============================================================
+#  Render 배포 설정 (Blueprint)
+#  이 파일이 저장소에 있으면 Render 에서 New > Blueprint 로
+#  한 번에 서비스가 만들어집니다.
+#  값이 sync:false 인 항목은 Render 대시보드의
+#  Environment 탭에서 직접 입력합니다.
+# ============================================================
+services:
+  - type: web
+    name: olympus-gym-bot
+    runtime: node
+    plan: free              # 유료로 올릴 때는 starter 로 변경
+    region: singapore       # 한국에서 가장 가까운 리전
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+
+      # ── 아래 값들은 Render 대시보드에서 직접 입력 ──
+      - key: DISCORD_TOKEN        # 개발자 포털 > Bot > Reset Token
+        sync: false
+      - key: CLIENT_ID            # 개발자 포털 > General Information > APPLICATION ID
+        sync: false
+      - key: GUILD_ID             # 디스코드 서버 우클릭 > 서버 ID 복사
+        sync: false
+      - key: BACKUP_CHANNEL_ID    # 🗄️│봇-데이터 채널 ID (선택 · 비워도 이름으로 자동 탐색)
+        sync: false

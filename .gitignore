@@ -1,0 +1,9 @@
+# 실제 값이 들어가는 파일 — 절대 깃에 올리지 않습니다
+.env
+.env.*
+!.env.example
+
+node_modules/
+data/*.json
+*.log
+.DS_Store
